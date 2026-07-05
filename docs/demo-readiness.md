@@ -6,6 +6,8 @@ This document explains what is publicly runnable today, what remains heavier, an
 
 Use the repo-native founder demo path for first-run onboarding:
 
+For an accounting or bookkeeping operator, this is the fastest way to answer the only question that matters early on: *is the live workflow actually up and reachable?*
+
 ```bash
 bash scripts/bootstrap.sh --mode founder-demo
 bash scripts/doctor.sh --mode founder-demo
@@ -20,6 +22,8 @@ bash scripts/smoke-founder-demo.sh
 - `/v1/usage` responds
 - The onboarding path no longer depends on stale runtime assumptions
 - The distribution layer now exists as `bootstrap.sh`, `doctor.sh`, and `smoke-founder-demo.sh`
+
+This is deliberately operator-grade proof, not vanity proof. It demonstrates a live process, a live port, and live status endpoints.
 
 ## Runtime support stance
 
@@ -63,3 +67,5 @@ bash scripts/doctor.sh --mode full-pipeline
 - **Fresh full speech pipeline HTTP-surface runtime proof on WSL:** yes
 - **Fully hydrated local audio/runtime proof on every machine:** not yet
 - **Docker proof on this runtime:** not yet
+
+That distinction matters for serious buyers. A believable technical demo separates what is already proven from what still depends on environment-specific audio, model, and credential setup.

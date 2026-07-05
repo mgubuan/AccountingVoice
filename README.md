@@ -4,7 +4,7 @@
 
 # AccountingVoice
 
-An accounting-focused fork of `speech-to-speech` with a practical WSL-friendly demo path and a heavier full-pipeline runtime lane.
+An accounting-focused realtime voice orchestration repo for firms that want operator-grade AI demos before they commit to a full production speech stack.
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](./LICENSE)
 [![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13-blue)](./pyproject.toml)
@@ -13,6 +13,8 @@ An accounting-focused fork of `speech-to-speech` with a practical WSL-friendly d
 </div>
 
 AccountingVoice is a low-latency, modular voice-agent pipeline built around **VAD → STT → LLM → TTS** and exposed through an **OpenAI Realtime-compatible WebSocket API**.
+
+Built for accounting and bookkeeping operators who need to prove the workflow first, this repo makes it easier to validate the realtime surface, intake flow, and deployment shape before spending time on the full audio/runtime stack.
 
 This fork is tuned for two concrete operator needs:
 
@@ -40,6 +42,24 @@ Use this repo if you want to:
 - validate a lightweight demo path before committing to the full speech stack
 - run a heavier full pipeline from a WSL/Linux-local mirror instead of a fragile mounted checkout path
 
+## Who this is for
+
+This repo is best suited for:
+
+- bookkeeping and accounting operators validating AI-assisted client intake
+- founders building voice-driven cleanup, triage, or handoff workflows for finance teams
+- technical partners who need a credible demo before they invest in full local audio/runtime hardening
+
+If your first question is, *"Can I prove the realtime workflow, the API surface, and the accounting-specific flow before I fight every local dependency?"* this repo is designed for that exact job.
+
+## Why the support stance is conservative
+
+Most voice AI repos market the dream and hide the dependency pain. This one does the opposite.
+
+- The **founder-demo** lane exists to prove the realtime/accounting surface quickly.
+- The **full-pipeline** lane exists for the heavier runtime when you are ready to deal with audio, provider auth, and model hydration.
+- We separate **HTTP-surface proof** from **fully hydrated local-runtime proof** on purpose, because operators need honest deployment truth—not vague "works on my machine" claims.
+
 ## Current support matrix
 
 | Lane | Status | Best for | Platforms | Notes |
@@ -63,6 +83,8 @@ This path is intentionally lightweight and founder-facing:
 - it mirrors `src/` into a Linux-readable cache so a repo checked out under `/mnt/c/...` still runs cleanly
 - it launches the intentional demo entrypoint `speech_to_speech.api.openai_realtime.manual_demo_server`
 - it verifies process liveness, port bind, `/v1/pool`, and `/v1/usage`
+
+In plain English: this gives an operator a credible "the workflow is alive" proof without forcing full local audio success on day one.
 
 Supported runtime for this founder-demo path:
 
@@ -93,6 +115,8 @@ What this proves today:
 - the server can bind a localhost port before heavyweight model hydration completes
 - `GET /v1/pool` responds during loading
 - `GET /v1/usage` responds during loading
+
+That matters because serious operators care less about fantasy screenshots and more about whether the actual runtime can stay up, bind, and answer live status requests under realistic conditions.
 
 Important caveat:
 
