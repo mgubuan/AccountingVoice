@@ -52,11 +52,7 @@ bash scripts/smoke-founder-demo.sh
 
 ## Why this path exists
 
-The exact historical repo-local venv path was tied to `/workspace/accounting-voice-fork` and a Python `3.13` runtime. In this live WSL environment the real repo is at:
-
-```bash
-/mnt/c/Users/Mark Gubuan/workspace/accounting-voice-fork
-```
+The exact historical repo-local venv path was tied to `/workspace/accounting-voice-fork` and a Python `3.13` runtime. In the original WSL recovery work, the live checkout path was machine-specific and not safe to treat as portable public documentation.
 
 That created two real onboarding problems:
 

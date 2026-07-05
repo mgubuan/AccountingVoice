@@ -107,7 +107,14 @@ export OPENAI_API_KEY=...
 speech-to-speech
 ```
 
-This starts an OpenAI Realtime-compatible server at `ws://localhost:8765/v1/realtime` using Parakeet TDT for local STT, an OpenAI-compatible LLM, and Qwen3-TTS for local speech output.
+This targets an OpenAI Realtime-compatible server at `ws://localhost:8765/v1/realtime` using Parakeet TDT for local STT, an OpenAI-compatible LLM, and Qwen3-TTS for local speech output.
+
+Before treating this as a turnkey path, note that successful startup can still depend on:
+
+- provider credentials such as `OPENAI_API_KEY`
+- local audio/runtime prerequisites such as PortAudio
+- first-run model downloads and hydration
+- compatible CUDA/runtime setup for the selected backend mix
 
 From a source checkout, talk to it from a second terminal:
 
@@ -130,7 +137,7 @@ speech-to-speech \
     --responses_api_api_key ""
 ```
 
-Any OpenAI Realtime-compatible client can connect. See [Realtime API](#realtime-api) for the protocol and [LLM backends](#llm-backends) for provider and local-server options.
+Clients implementing the supported OpenAI Realtime event surface can connect. See [Realtime API](#realtime-api) for the protocol and [LLM backends](#llm-backends) for provider and local-server options.
 
 ## Index
 
@@ -241,7 +248,7 @@ This installs the package in editable mode and makes the `speech-to-speech` CLI 
 | Tier | Status | Platforms | Python | Install Story | Verification Story |
 |---|---|---|---|---|---|
 | `founder-demo` | Proven | WSL / Linux | 3.12 or 3.13 | `bash scripts/bootstrap.sh --mode founder-demo` | `bash scripts/smoke-founder-demo.sh` |
-| `full-pipeline` | Install path implemented, runtime still heavier | WSL / Linux | 3.12+ installable, 3.13 recommended for the heaviest runtime path | `bash scripts/bootstrap.sh --mode full-pipeline` | `bash scripts/doctor.sh --mode full-pipeline` |
+| `full-pipeline` | WSL mirror-backed HTTP surface runtime-proven; local runtime still heavier | WSL / Linux | 3.12+ installable, 3.13 recommended for the heaviest runtime path | `bash scripts/bootstrap.sh --mode full-pipeline` | `bash scripts/doctor.sh --mode full-pipeline` |
 
 ### Install Tiers
 
