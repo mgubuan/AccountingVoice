@@ -1,18 +1,25 @@
 <div align="center">
   <div>&nbsp;</div>
-  <img src="https://raw.githubusercontent.com/huggingface/speech-to-speech/main/logo.png" width="600"/>
+  <img src="./logo.png" width="320" alt="AccountingVoice logo"/>
 
-# Speech To Speech: Build voice agents with open-source models
+# AccountingVoice
 
-[![PyPI](https://img.shields.io/pypi/v/speech-to-speech)](https://pypi.org/project/speech-to-speech/)
-[![Python](https://img.shields.io/pypi/pyversions/speech-to-speech)](https://pypi.org/project/speech-to-speech/)
+An accounting-focused fork of `speech-to-speech` with a practical WSL-friendly demo path and a heavier full-pipeline runtime lane.
+
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](./LICENSE)
+[![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13-blue)](./pyproject.toml)
+[![Realtime API](https://img.shields.io/badge/API-OpenAI%20Realtime%20compatible-5B5BD6)](#realtime-api)
 
 </div>
 
-A low-latency, fully modular voice-agent pipeline: **VAD -> STT -> LLM -> TTS**, exposed through an **OpenAI Realtime-compatible WebSocket API**. Every component is swappable. The LLM slot speaks OpenAI-compatible protocols, so you can point it at a hosted provider, at [HF Inference Providers](https://huggingface.co/inference-providers), or at a vLLM or llama.cpp server on your own hardware for a fully local, fully open stack.
+AccountingVoice is a low-latency, modular voice-agent pipeline built around **VAD → STT → LLM → TTS** and exposed through an **OpenAI Realtime-compatible WebSocket API**.
 
-This pipeline runs in production as the conversation backend for thousands of [Reachy Mini](https://huggingface.co/blog/reachy-mini) robots.
+This fork is tuned for two concrete operator needs:
+
+- a **fast founder-demo path** that proves the HTTP surface quickly on WSL/Linux
+- a **full-pipeline lane** for the heavier realtime runtime when audio, model hydration, and provider prerequisites are available
+
+> Public support stance: the founder-demo lane is the easiest proven onboarding path. The full-pipeline lane is real and runtime-proven for the realtime HTTP surface on WSL, but still depends on local audio/runtime prerequisites.
 
 <p align="center">
   <picture>
@@ -23,6 +30,22 @@ This pipeline runs in production as the conversation backend for thousands of [R
 </p>
 
 ## Quickstart
+
+## What this repo is for
+
+Use this repo if you want to:
+
+- stand up an OpenAI Realtime-compatible voice backend quickly
+- test an accounting-oriented realtime proof locally
+- validate a lightweight demo path before committing to the full speech stack
+- run a heavier full pipeline from a WSL/Linux-local mirror instead of a fragile mounted checkout path
+
+## Current support matrix
+
+| Lane | Status | Best for | Platforms | Notes |
+|---|---|---|---|---|
+| `founder-demo` | Proven | Fastest first proof | WSL / Linux | Verifies process, port, `/v1/pool`, `/v1/usage` |
+| `full-pipeline` | Runtime-proven for HTTP surface | Heavier realtime runtime | WSL / Linux | Early-binds HTTP surface while models hydrate; still depends on PortAudio / provider auth / model downloads |
 
 ### Source Checkout: Founder Demo / Lightweight Accounting Proof
 
@@ -54,7 +77,29 @@ What "proven" means in this repo:
 - `GET /v1/pool` returned `200`
 - `GET /v1/usage` returned `200`
 
-### PyPI Package: Full Pipeline Path
+### Full pipeline from a source checkout
+
+If you want the heavier realtime lane from this repo itself:
+
+```bash
+bash scripts/bootstrap.sh --mode full-pipeline
+bash scripts/doctor.sh --mode full-pipeline
+bash scripts/run-full-pipeline.sh --port 8885
+```
+
+What this proves today:
+
+- the full realtime CLI can stay alive on WSL
+- the server can bind a localhost port before heavyweight model hydration completes
+- `GET /v1/pool` responds during loading
+- `GET /v1/usage` responds during loading
+
+Important caveat:
+
+- the supported full-pipeline runtime path is the **mirror-backed WSL/Linux launch** via `scripts/run-full-pipeline.sh`
+- direct execution from a mounted `/mnt/c/...` checkout should **not** be treated as the canonical runtime path
+
+### PyPI package path
 
 ```bash
 pip install speech-to-speech

@@ -1,5 +1,7 @@
 # Demo readiness
 
+This document explains what is publicly runnable today, what remains heavier, and what proof standard this repo is using.
+
 ## Current recommendation
 
 Use the repo-native founder demo path for first-run onboarding:
@@ -12,11 +14,11 @@ bash scripts/smoke-founder-demo.sh
 
 ## What is proven
 
-- The real repo path is usable for onboarding through the repo-native scripts
+- The repo-native onboarding scripts work as the supported first path
 - The founder demo launches a real localhost `uvicorn` server
 - `/v1/pool` responds
 - `/v1/usage` responds
-- The onboarding path no longer depends on stale `/workspace/accounting-voice-fork` assumptions
+- The onboarding path no longer depends on stale runtime assumptions
 - The distribution layer now exists as `bootstrap.sh`, `doctor.sh`, and `smoke-founder-demo.sh`
 
 ## Runtime support stance
@@ -30,6 +32,7 @@ bash scripts/smoke-founder-demo.sh
 ### Full pipeline path
 
 - Install path now exists through `bash scripts/bootstrap.sh --mode full-pipeline`
+- The realtime HTTP surface is runtime-proven on WSL via the mirror-backed launch path
 - Python `3.12+` installs in the repo-native lane
 - Python `3.13` is still recommended for the heaviest runtime path
 - Runtime still depends on PortAudio, hosted LLM auth, and first-run model downloads
@@ -57,5 +60,6 @@ bash scripts/doctor.sh --mode full-pipeline
 - **Fast repo-native founder-demo proof:** yes
 - **Fresh lightweight onboarding path with live endpoint verification:** yes
 - **Fresh full speech pipeline install path:** yes
-- **Fresh full speech pipeline runtime proof on this runtime:** not yet
+- **Fresh full speech pipeline HTTP-surface runtime proof on WSL:** yes
+- **Fully hydrated local audio/runtime proof on every machine:** not yet
 - **Docker proof on this runtime:** not yet

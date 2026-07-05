@@ -6,6 +6,8 @@ Give a new operator the shortest credible repo-native path to a working realtime
 
 This runbook is intentionally about the lightweight founder demo slice, not the full heavyweight speech stack.
 
+If you are evaluating the repo for the first time, start here before attempting the heavier full-pipeline lane.
+
 ## Canonical path
 
 Run these commands from the repo root:
@@ -95,6 +97,8 @@ The founder demo is considered up only when all of these are true:
 - the full VAD/STT/TTS runtime is hydrated
 - the full `speech-to-speech` CLI path is ready on every machine
 - Docker deployment is validated in this runtime
+- local audio prerequisites like PortAudio are satisfied
+- hosted-provider credentials like `OPENAI_API_KEY` are present
 
 ## Separate full-pipeline lane
 
@@ -106,3 +110,5 @@ bash scripts/doctor.sh --mode full-pipeline
 ```
 
 That lane installs the full package and checks CLI/import health, but it is intentionally separate from the founder-demo proof because runtime concerns like PortAudio, `OPENAI_API_KEY`, and model downloads still apply.
+
+For the current public support stance across both lanes, see [`docs/demo-readiness.md`](./demo-readiness.md).
